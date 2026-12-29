@@ -66,12 +66,12 @@
     const toggleLabel = caseToggle.querySelector('span');
 
     const GLYPHS = {
-      calculator:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6h8M8 11h2m3 0h3M8 15h2m3 0h3M8 19h8" stroke-linecap="round"/></svg>',
       vial:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2h8M9 2v5.5L5.6 18.2A2.5 2.5 0 0 0 8 21.5h8a2.5 2.5 0 0 0 2.4-3.3L15 7.5V2" stroke-linejoin="round"/><path d="M6.6 14h10.8" stroke-linecap="round"/></svg>',
       lock:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>',
+      chat:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-8 8H8l-4 2 1.2-3.6A8 8 0 1 1 21 12z" stroke-linejoin="round"/><path d="M8.5 11.5h7M8.5 14.5h4" stroke-linecap="round"/></svg>'
     };
 
     let openState = false;
@@ -164,28 +164,113 @@
     }
   }
 
-  // Affiliate form (client-side demo handler)
+  // ==========================================
+  // Affiliate application
+  // ==========================================
+
+  // Where applications are delivered. Point this at a form endpoint that accepts a
+  // JSON POST straight from the browser (Formspree, Basin, Getform, a Worker, …).
+  // It has to work without a secret — everything in this file is public. While the
+  // constant is empty the form hands the application to the visitor's own mail
+  // client instead, so nothing is ever silently dropped.
+  const AFFILIATE_ENDPOINT = '';
+  const AFFILIATE_EMAIL = 'contact@whatsyourstack.app';
+
   const form = document.getElementById('affiliateForm');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const success = document.getElementById('formSuccess');
+    const notice = document.getElementById('formNotice');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    const FIELDS = [
+      ['firstName', 'First name'],
+      ['lastName', 'Last name'],
+      ['email', 'Email'],
+      ['country', 'Country'],
+      ['website', 'Website / channel'],
+      ['platform', 'Main platform'],
+      ['audience', 'Audience size'],
+      ['niche', 'Niche'],
+      ['why', 'How they will promote Stack']
+    ];
+
+    const showSuccess = () => {
+      if (notice) notice.classList.remove('visible');
+      if (!success) return;
+      success.classList.add('visible');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    const showNotice = (html) => {
+      if (success) success.classList.remove('visible');
+      if (!notice) return;
+      notice.innerHTML = html;
+      notice.classList.add('visible');
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    const setBusy = (busy) => {
+      if (!submitBtn) return;
+      submitBtn.textContent = busy ? 'Submitting…' : 'Submit application';
+      submitBtn.disabled = busy;
+    };
+
+    const values = () => {
+      const data = new FormData(form);
+      return FIELDS.map(([name, label]) => [label, (data.get(name) || '').toString().trim()]);
+    };
+
+    const mailtoLink = (pairs) => {
+      const name = [pairs[0][1], pairs[1][1]].filter(Boolean).join(' ');
+      const subject = `Stack affiliate application — ${name || 'new applicant'}`;
+      const body = pairs
+        .map(([label, value]) => `${label}: ${value || '—'}`)
+        .concat('', 'Agreed to the Terms of Use and Privacy Policy, and to FTC disclosure.')
+        .join('\n');
+      return `mailto:${AFFILIATE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const emailFallback = (pairs, reason) => {
+      window.location.href = mailtoLink(pairs);
+      showNotice(
+        `${reason} Your email app should now be opening with your application filled in — ` +
+          `send it and we'll take it from there. If nothing opened, email ` +
+          `<a href="mailto:${AFFILIATE_EMAIL}">${AFFILIATE_EMAIL}</a> directly.`
+      );
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const success = document.getElementById('formSuccess');
-      const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.textContent = 'Submitting…';
-        submitBtn.disabled = true;
+
+      // The form carries `novalidate`, so ask for validation explicitly rather than
+      // accepting half-filled applications.
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
       }
-      setTimeout(() => {
-        if (success) {
-          success.classList.add('visible');
-          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+
+      const pairs = values();
+
+      if (!AFFILIATE_ENDPOINT) {
+        emailFallback(pairs, 'Applications are handled by email right now.');
+        return;
+      }
+
+      setBusy(true);
+      try {
+        const response = await fetch(AFFILIATE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(pairs))
+        });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
         form.reset();
-        if (submitBtn) {
-          submitBtn.textContent = 'Submit application';
-          submitBtn.disabled = false;
-        }
-      }, 700);
+        showSuccess();
+      } catch (err) {
+        emailFallback(pairs, "We couldn't submit your application just now.");
+      } finally {
+        setBusy(false);
+      }
     });
   }
 })();
