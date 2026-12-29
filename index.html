@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050507" />
   <title>Stack — Peptide Tracking & Analytics. Engineered for Precision.</title>
-  <meta name="description" content="Stack is the iOS app for peptide tracking, smart reconstitution calculators, body composition analytics, and nutrition — engineered for the protocol-obsessed." />
+  <meta name="description" content="Stack is the iOS app for peptide tracking, dose logging, injection site rotation, Apple Health analytics, and nutrition — engineered for the protocol-obsessed." />
   <link rel="canonical" href="https://www.whatsyourstack.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stack" />
@@ -161,12 +161,12 @@
               </button>
 
               <button class="vial" type="button" data-vial style="--v:#14b8a6"
-                data-eyebrow="Reconstitution" data-title="Mix it right the first time"
-                data-body="Enter vial amount, diluent volume and target dose — Stack returns the exact mL or insulin-syringe units to draw."
-                data-list="Works with 0.3, 0.5 &amp; 1 mL syringes|Live concentration math|Step-by-step walkthrough"
-                data-glyph="calculator">
+                data-eyebrow="Assistant" data-title="Ask about your own stack"
+                data-body="A built-in assistant answers questions about your active protocols — what's due, how a compound works, and what the published research says."
+                data-list="Knows your active protocols|Grounded in the in-app library|Suggested questions to start with"
+                data-glyph="chat">
                 <span class="vial__cap"></span><span class="vial__glass"><span class="vial__fluid"></span></span>
-                <span class="vial__label">Recon</span>
+                <span class="vial__label">Assist</span>
               </button>
 
               <button class="vial" type="button" data-vial style="--v:#06b6d4"
@@ -180,8 +180,8 @@
 
               <button class="vial" type="button" data-vial style="--v:#ec4899"
                 data-eyebrow="Privacy" data-title="Your protocol stays yours"
-                data-body="Your log is personal. Stack keeps your data encrypted and under your control — no ads, no data selling, ever."
-                data-list="Encrypted health data|No ads, no third-party selling|Export or delete at any time"
+                data-body="Your log is personal. Apple Health access is read-only, cloud sync only happens on an account you create, and you can wipe everything from inside the app."
+                data-list="Read-only Apple Health access|No ads, no selling your data|Export to CSV or JSON, delete anytime"
                 data-glyph="lock">
                 <span class="vial__cap"></span><span class="vial__glass"><span class="vial__fluid"></span></span>
                 <span class="vial__label">Private</span>
@@ -215,8 +215,8 @@
 
       <div class="hero__stats">
         <div class="hero__stat">
-          <div class="num">600+</div>
-          <div class="label">Compounds</div>
+          <div class="num">65</div>
+          <div class="label">Peptides in the library</div>
         </div>
         <div class="hero__stat">
           <div class="num">Apple Health</div>
@@ -237,15 +237,15 @@
       <div class="trust__items">
         <div class="trust__item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          On-device encryption
+          Read-only Apple Health
         </div>
         <div class="trust__item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Pharmacokinetic-grade
+          Half-life aware
         </div>
         <div class="trust__item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          HIPAA-aware design
+          Delete your data anytime
         </div>
         <div class="trust__item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.2-8.6" stroke-linecap="round"/><path d="m22 4-9 9-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -261,7 +261,7 @@
       <div class="section-heading reveal">
         <span class="eyebrow"><span class="dot"></span> Features</span>
         <h2>Everything you need to <span class="gradient-text">run your protocol</span>.</h2>
-        <p>From the first reconstitution to lifelong analytics — Stack is built for the protocol-obsessed.</p>
+        <p>From your first logged dose to long-term analytics — Stack is built for the protocol-obsessed.</p>
       </div>
 
       <div class="features__grid">
@@ -269,8 +269,8 @@
           <div class="feature__icon">
             <svg viewBox="0 0 24 24"><path d="M9 11.5v6m6-6v6m-9-3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9.5l-2-7H8l-2 7v5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <h3>Smart Reconstitution</h3>
-          <p>Input your peptide mg, BAC water, and dose — Stack calculates concentration, draw volume, and units to the line on your syringe.</p>
+          <h3>Vial & Refill Tracking</h3>
+          <p>Set how much each vial holds and watch it deplete with every logged dose. A tap-to-flip ring shows the percentage left, and refills take one tap.</p>
         </div>
 
         <div class="feature reveal">
@@ -278,7 +278,7 @@
             <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12" stroke-linecap="round"/><circle cx="18" cy="17" r="3"/></svg>
           </div>
           <h3>Stack Scheduling</h3>
-          <p>Build complex stacks with custom cycles — 5-on / 2-off, taper schedules, or anything in between. Stack tracks every dose.</p>
+          <p>Run several protocols at once on the schedule each one needs — daily, every other day, weekly, bi-weekly, or your own set of weekdays.</p>
         </div>
 
         <div class="feature reveal">
@@ -294,7 +294,7 @@
             <svg viewBox="0 0 24 24"><path d="M3 3v18h18" stroke-linecap="round"/><path d="m7 14 4-4 4 4 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <h3>Body Analytics</h3>
-          <p>Track weight trends, body measurements, and progress photos. See how your stack moves the metrics that matter.</p>
+          <p>Weight, body fat, and lean mass come straight from Apple Health, and progress photos compare side by side. See how your stack moves the metrics that matter.</p>
         </div>
 
         <div class="feature reveal">
@@ -310,7 +310,7 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" stroke-linejoin="round"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"/></svg>
           </div>
           <h3>Privacy By Design</h3>
-          <p>All data lives on your device. AES-256 encrypted. No ads, no tracking, no selling your data. Your protocol stays yours.</p>
+          <p>Your log lives on your device, and syncs to your account only if you create one. Apple Health access is read-only, nothing is ever sold, and account deletion wipes the cloud copy.</p>
         </div>
       </div>
     </div>
@@ -420,41 +420,29 @@
     <div class="container">
       <div class="section-heading reveal">
         <span class="eyebrow"><span class="dot"></span> Pricing</span>
-        <h2>Simple pricing.<br/><span class="gradient-text">Everything included.</span></h2>
-        <p>Try Stack risk-free. Cancel anytime. No hidden fees, no upsells, no asterisks.</p>
+        <h2>Two plans.<br/><span class="gradient-text">Everything included.</span></h2>
+        <p>One subscription unlocks the whole app. Cancel anytime. No hidden fees, no upsells, no asterisks.</p>
       </div>
 
       <div class="pricing__grid">
         <div class="plan reveal">
-          <div class="plan__name">Weekly</div>
+          <div class="plan__name">Monthly</div>
           <div class="plan__price">
-            <span class="currency">$</span>
-            <span class="amount">9.99</span>
-            <span class="period">/ week</span>
+            <span class="amount amount--note">See App Store</span>
           </div>
-          <div class="plan__sub">Flexible billing. Ideal for shorter cycles or to try Stack out.</div>
-          <div class="plan__compare">
-            <span class="plan__compare-row">Equivalent annual cost</span>
-            <span class="plan__compare-val">$519.48 / year</span>
-          </div>
+          <div class="plan__sub">Billed monthly. Flexible if you'd rather go month to month.</div>
           <div class="plan__cta">
-            <a href="https://apps.apple.com/us/app/stack-peptide-tracker/id6773488687" class="btn btn--ghost btn--large" target="_blank" rel="noopener">Start weekly</a>
+            <a href="https://apps.apple.com/us/app/stack-peptide-tracker/id6773488687" class="btn btn--ghost btn--large" target="_blank" rel="noopener">Start monthly</a>
           </div>
         </div>
 
         <div class="plan plan--featured reveal">
-          <span class="plan__badge">Save $469</span>
+          <span class="plan__badge">Best value</span>
           <div class="plan__name">Yearly</div>
           <div class="plan__price">
-            <span class="currency">$</span>
-            <span class="amount">49.99</span>
-            <span class="period">/ year</span>
+            <span class="amount amount--note">See App Store</span>
           </div>
-          <div class="plan__sub">Best value. Just <strong>$0.96 / week</strong> — billed annually.</div>
-          <div class="plan__compare plan__compare--hero">
-            <span class="plan__compare-row">vs. paying weekly</span>
-            <span class="plan__compare-val plan__compare-val--big">Save 90% &mdash; $469/yr</span>
-          </div>
+          <div class="plan__sub">Billed once a year — the cheapest way to run Stack long term.</div>
           <div class="plan__cta">
             <a href="https://apps.apple.com/us/app/stack-peptide-tracker/id6773488687" class="btn btn--primary btn--large" target="_blank" rel="noopener">Start yearly</a>
           </div>
@@ -465,15 +453,15 @@
         <div class="pricing__shared-label">Every plan includes</div>
         <ul class="pricing__shared-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited stacks &amp; peptides</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Full reconstitution calculator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Vial &amp; refill tracking</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Nutrition, hydration &amp; body tracking</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Home screen widgets</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> AES-256 encryption, on-device</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Optional account sync &amp; data export</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Cancel anytime</li>
         </ul>
       </div>
 
-      <p class="pricing__note">Both plans auto-renew. Cancel anytime from your Apple ID subscription settings.</p>
+      <p class="pricing__note">Both plans auto-renew. Current prices are shown in the App Store and in the app before you buy, in your local currency. Cancel anytime from your Apple ID subscription settings.</p>
     </div>
   </section>
 
