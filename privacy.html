@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050507" />
   <title>Privacy Policy — Stack</title>
-  <meta name="description" content="How Stack collects, uses, and protects your data. Privacy-first, on-device peptide tracking." />
+  <meta name="description" content="How Stack collects, uses, shares, and protects your data, and which third-party services the app relies on." />
   <link rel="canonical" href="https://www.whatsyourstack.app/privacy.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stack" />
   <meta property="og:url" content="https://www.whatsyourstack.app/privacy.html" />
   <meta property="og:title" content="Privacy Policy — Stack" />
-  <meta property="og:description" content="How Stack collects, uses, and protects your data. Privacy-first, on-device peptide tracking." />
+  <meta property="og:description" content="How Stack collects, uses, shares, and protects your data, and which third-party services the app relies on." />
   <meta property="og:image" content="https://www.whatsyourstack.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="675" />
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://www.whatsyourstack.app/privacy.html" />
   <meta name="twitter:title" content="Privacy Policy — Stack" />
-  <meta name="twitter:description" content="How Stack collects, uses, and protects your data. Privacy-first, on-device peptide tracking." />
+  <meta name="twitter:description" content="How Stack collects, uses, shares, and protects your data, and which third-party services the app relies on." />
   <meta name="twitter:image" content="https://www.whatsyourstack.app/assets/og-image.png" />
   <link rel="icon" type="image/png" href="assets/stackicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,59 +62,79 @@
       </a>
 
       <h1>Privacy Policy</h1>
-      <div class="legal__updated">Last updated: June 15, 2026</div>
+      <div class="legal__updated">Last updated: December 29, 2026</div>
 
-      <p>Stack ("we," "us," or "our") operates the Stack mobile application (the "App"). This Privacy Policy explains how we collect, use, and protect your information when you use the App. By using Stack, you agree to the practices described here.</p>
+      <p>Stack ("we," "us," or "our") operates the Stack mobile application (the "App"). This Privacy Policy explains how we collect, use, share, and protect your information when you use the App, and names the third-party services the App relies on. By using Stack, you agree to the practices described here.</p>
 
       <h2>1. Information We Collect</h2>
 
       <h3>a) Information you provide</h3>
       <ul>
-        <li>Account information such as your name and email address (if you create an account or sign in).</li>
-        <li>Health and protocol data you enter, including peptide and medication names, doses, schedules, injection sites, vial information, weight, progress notes, side effects, and progress photos.</li>
-        <li>Meal photos you choose to scan and the resulting nutrition estimates.</li>
+        <li>Account information. If you create an account, you sign in with Apple or Google, and we receive the account identifier and the email address those services pass to us. Accounts are managed for us by Supabase (see section 5).</li>
+        <li>Health and protocol data you enter, including peptide and medication names, doses, schedules, injection sites, vial and batch details, weight, mood and energy ratings, side effects, notes, meals, water intake, and progress photos.</li>
+        <li>Photos you choose to capture in the App: meal photos you scan for macros, vial label photos, and progress photos.</li>
         <li>Messages you send to the in-app AI assistant.</li>
+        <li>A referral or creator code, if you enter one, together with a random per-install identifier used to credit the referral.</li>
       </ul>
 
       <h3>b) Information from Apple Health (HealthKit)</h3>
       <ul>
-        <li>With your explicit permission, the App reads metrics such as weight, BMI, heart rate, heart rate variability, sleep, steps, active energy, blood pressure, respiratory rate, body composition, and VO2 max.</li>
-        <li>This data is used only to display your progress within the App. We do not use HealthKit data for advertising, and we never sell it. You can revoke access at any time in the iOS Settings or Health app.</li>
+        <li>With your explicit permission, the App reads weight, height, resting heart rate, heart rate variability, sleep, steps, active energy, blood pressure, respiratory rate, body fat percentage, lean body mass, and VO2 max. BMI is calculated in the App from your height and weight.</li>
+        <li>Access is read-only: the App never writes data back to Apple Health. HealthKit data is used only to display your progress inside the App, is not uploaded to our servers, and is never used for advertising or sold. You can revoke access at any time in the iOS Settings or Health app.</li>
       </ul>
 
       <h3>c) Information collected automatically</h3>
       <ul>
-        <li>Basic device and usage information (such as app version, device type, and crash diagnostics) used to operate and improve the App.</li>
+        <li>Product analytics. We use Mixpanel to understand how the App is used — for example, that an account was created, that onboarding finished, or that a subscription was purchased — along with the device and app information Mixpanel collects automatically. Analytics events are tied to your account identifier once you sign in, and never include your health, protocol, or photo data.</li>
+        <li>Install attribution. We use AppsFlyer to learn which marketing source an install came from. On first launch iOS asks for your tracking permission; if you decline, no advertising identifier (IDFA) is shared, and AppsFlyer still records the install without it.</li>
+        <li>Subscription information. Purchases are processed by Apple and managed through RevenueCat, which tells the App whether your subscription is active. We never receive your payment card details.</li>
       </ul>
 
       <h2>2. How We Use Your Information</h2>
       <p>We use your information to:</p>
       <ul>
-        <li>Provide and maintain the App's features (logging, scheduling, tracking, and progress views).</li>
+        <li>Provide and maintain the App's features (logging, scheduling, reminders, tracking, and progress views).</li>
+        <li>Create and secure your account, and sync your data across your devices if you sign in.</li>
         <li>Process meal-scan and AI assistant requests.</li>
-        <li>Sync and display Apple Health metrics you authorize.</li>
-        <li>Improve performance, fix issues, and develop new features.</li>
+        <li>Display the Apple Health metrics you authorize.</li>
+        <li>Verify and manage your subscription.</li>
+        <li>Measure how the App is used and where installs come from, so we can improve it.</li>
         <li>Communicate with you about support requests and important updates.</li>
       </ul>
 
       <h2>3. AI and Meal-Scan Processing</h2>
-      <p>When you use the meal-scan or AI assistant features, the relevant content (such as a meal photo or your message, along with limited protocol context) is sent securely to our backend, which relays it to a third-party AI provider (OpenAI) to generate a response. This data is processed to provide the feature and is not used to identify you for advertising.</p>
+      <p>The meal-scan and AI assistant features need a server. When you use them, the relevant content is sent over an encrypted connection to our backend — a Cloudflare Worker we operate — which relays it to OpenAI and returns the response. For a meal scan that content is the photo you captured; for the assistant it is your message plus context about your own protocols, such as compound names, doses, schedules, recent logged doses, and injection sites. This happens only when you use those features, and the data is not used to identify you for advertising.</p>
 
       <h2>4. How Your Data Is Stored</h2>
-      <p>Your protocol and health data are primarily stored on your device. If you create an account, certain data may be securely synced to and stored with our service providers to enable backup and multi-device access. We use industry-standard safeguards to protect your information.</p>
+      <p>Your protocol log is written to a database on your device and is protected by iOS device encryption. If you create an account, your dose entries, protocols, meals, and water entries are also synced to our Supabase project (a hosted Postgres database) so they survive a lost phone and follow you to a new device. Row-level security rules restrict each row to the account that created it, and data travels over encrypted connections. Progress photos, vial label photos, and Apple Health data stay on your device and are not uploaded.</p>
+      <p>No system is perfectly secure, and we don't claim otherwise. Stack is not a HIPAA-covered service, and we make no HIPAA, medical-record, or clinical-grade security claims.</p>
 
-      <h2>5. Sharing of Information</h2>
-      <p>We do not sell your personal information. We share information only:</p>
+      <h2>5. Third-Party Services</h2>
+      <p>We do not sell your personal information. The App relies on these providers, each of which processes only what its function requires:</p>
       <ul>
-        <li>With service providers who process data on our behalf (such as cloud hosting and AI processing), under confidentiality obligations.</li>
-        <li>When required by law, regulation, or valid legal process.</li>
-        <li>To protect the rights, safety, and property of our users or others.</li>
+        <li><strong>Supabase</strong> — account sign-in and cloud storage of your synced protocol, dose, meal, and water data.</li>
+        <li><strong>Cloudflare</strong> — hosts the backend function that relays AI assistant and meal-scan requests.</li>
+        <li><strong>OpenAI</strong> — generates AI assistant replies and meal-scan nutrition estimates.</li>
+        <li><strong>Mixpanel</strong> — product analytics.</li>
+        <li><strong>AppsFlyer</strong> — install and marketing attribution.</li>
+        <li><strong>RevenueCat and Apple</strong> — subscription purchases, renewals, and entitlement checks.</li>
+      </ul>
+      <p>We also share information when required by law, regulation, or valid legal process, or to protect the rights, safety, and property of our users or others.</p>
+
+      <h2>6. Your Choices</h2>
+      <ul>
+        <li>You can use Stack without an account; without one, nothing is synced to our servers.</li>
+        <li>You can decline or revoke Apple Health access at any time in the iOS Settings or Health app.</li>
+        <li>You can decline app tracking when iOS asks, which stops your advertising identifier from being shared.</li>
+        <li>In the EU/EEA and Canada, product analytics start switched off and stay off unless you turn them on.</li>
+        <li>You can export your log from the App as CSV or JSON.</li>
+        <li>You can delete your account and its synced data from within the App, which removes it from our database.</li>
       </ul>
 
-      <h2>6. Data Retention</h2>
-      <p>We retain your information for as long as your account is active or as needed to provide the App. You may delete your data from within the App, and you may request deletion of any account-linked data by contacting us.</p>
+      <h2>7. Data Retention</h2>
+      <p>We retain account-linked data for as long as your account is active or as needed to provide the App. Deleting your account from within the App removes your synced data from our database; deleting the App itself removes the copy stored on your device. You can also contact us to request deletion.</p>
 
-      <h2>7. Your California Privacy Rights</h2>
+      <h2>8. Your California Privacy Rights</h2>
       <p>Stack operates in California and complies with the California Consumer Privacy Act ("CCPA") as amended by the California Privacy Rights Act ("CPRA"). As a California resident, you have the right to:</p>
       <ul>
         <li><strong>Know</strong> what categories and specific pieces of personal information we have collected about you, the sources of that information, the business or commercial purposes for collecting it, and the categories of third parties with whom we share it.</li>
@@ -126,16 +146,16 @@
       </ul>
       <p>To exercise any of these rights, contact us at <a href="mailto:contact@whatsyourstack.app">contact@whatsyourstack.app</a>. We will verify your request using the email associated with your account or other reasonable means before fulfilling it.</p>
 
-      <h2>8. Children's Privacy</h2>
+      <h2>9. Children's Privacy</h2>
       <p>The App is intended for adults (18+) and is not directed to children. We do not knowingly collect personal information from children. If you believe a child has provided us information, contact us and we will delete it.</p>
 
-      <h2>9. Health Disclaimer</h2>
+      <h2>10. Health Disclaimer</h2>
       <p>Stack is a record-keeping and organizational tool for informational purposes only. It does not provide medical advice and is not a substitute for professional medical care.</p>
 
-      <h2>10. Changes to This Policy</h2>
+      <h2>11. Changes to This Policy</h2>
       <p>We may update this Privacy Policy from time to time. We will post the updated version in the App and update the "Last updated" date above. Continued use of the App after changes means you accept the revised policy.</p>
 
-      <h2>11. Contact Us</h2>
+      <h2>12. Contact Us</h2>
       <p>If you have questions about this Privacy Policy, contact us at:</p>
       <p>
         <strong>Stack</strong><br/>
