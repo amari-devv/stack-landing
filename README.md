@@ -4,9 +4,13 @@
 
 Marketing site for **Stack**, the iOS peptide tracking & analytics app.
 
-Stack helps users run complex peptide protocols — smart reconstitution,
-stack scheduling, body analytics, and nutrition — engineered for the
-protocol-obsessed.
+Stack helps users run complex peptide protocols — dose logging, stack
+scheduling, vial tracking, injection site rotation, Apple Health
+analytics, and nutrition — engineered for the protocol-obsessed.
+
+Site copy must match what the app actually ships. Before adding a claim
+here, check it against the app repo
+([amari-devv/rork-peptide-log---analytics](https://github.com/amari-devv/rork-peptide-log---analytics)).
 
 ## Tech
 
@@ -37,14 +41,31 @@ python3 -m http.server 8000
 ├── terms.html          Terms of Use
 ├── affiliate.html      Affiliate program + application form
 ├── styles.css          Shared styles (dark, brand-gradient theme)
-├── script.js           Nav, reveal-on-scroll, mobile menu, form handler
+├── script.js           Nav, reveal-on-scroll, mobile menu, affiliate form
 └── assets/             Logo, background, in-app screenshots
 ```
 
 ## Pricing reflected on site
 
-- Weekly: **$9.99 / week**
-- Yearly: **$49.99 / year** (saves ~$469 / yr vs weekly)
+The app sells two auto-renewing plans, **monthly** and **yearly**, priced
+through RevenueCat / App Store Connect. The site deliberately shows no
+numbers — prices are localized and can change, so each plan links to the
+App Store instead. If you want the amounts on the site, take the current
+US prices from App Store Connect and update the two `.plan` blocks in
+`index.html`.
+
+## Affiliate form
+
+`script.js` holds a single `AFFILIATE_ENDPOINT` constant. While it is
+empty, submitting the form opens the visitor's mail client with the
+application pre-filled and addressed to `contact@whatsyourstack.app` — it
+never shows a success message for something that wasn't sent.
+
+To collect applications automatically, create a form endpoint that
+accepts a browser `POST` of JSON without a secret (Formspree, Basin,
+Getform, or your own Worker), set `AFFILIATE_ENDPOINT` to its URL, and
+submit a test application. The form falls back to email whenever the
+endpoint returns an error.
 
 ## Affiliate terms
 
